@@ -1,0 +1,75 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+
+# ─── Android ──────────────────────────────────────────────────────────────
+*.iml
+.gradle
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# ─── App build outputs ────────────────────────────────────────────────────
+/app/build/
+/app/release/
+
+# ─── Keystore (NEVER commit) ──────────────────────────────────────────────
+*.jks
+*.keystore
+keystore.properties
+release.properties
+
+# ─── Gradle ───────────────────────────────────────────────────────────────
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+
+# ─── IDE ──────────────────────────────────────────────────────────────────
+*.swp
+*.swo
+*~
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/gradle.xml
+.idea/assetWizardSettings.xml
+.idea/dictionaries
+.idea/libraries
+.idea/caches
+.idea/modules.xml
+*.iws
+
+# ─── OS ───────────────────────────────────────────────────────────────────
+Thumbs.db
+Desktop.ini
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# ─── Logs ─────────────────────────────────────────────────────────────────
+*.log
+java_error_in_studio_*.log
+java_error_in_studio_.hprof

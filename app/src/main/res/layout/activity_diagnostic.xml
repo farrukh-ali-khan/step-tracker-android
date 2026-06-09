@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#050505">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="#0F0F0F"
+        android:padding="12dp"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="📋 Diagnostic Log"
+            android:textSize="17sp"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnExport"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="📤 Export"
+            android:textSize="12sp"
+            android:textColor="#00E5FF"
+            android:backgroundTint="#1A1A1A"
+            android:layout_marginEnd="8dp" />
+
+        <Button
+            android:id="@+id/btnClearLog"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="🗑️ Clear"
+            android:textSize="12sp"
+            android:textColor="#FF5252"
+            android:backgroundTint="#1A1A1A" />
+    </LinearLayout>
+
+    <!-- Entry count -->
+    <TextView
+        android:id="@+id/tvLogCount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="0 entries"
+        android:textSize="11sp"
+        android:textColor="#444444"
+        android:padding="8dp"
+        android:background="#0A0A0A" />
+
+    <!-- Log entries list -->
+    <ScrollView
+        android:id="@+id/scrollLog"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/logContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="8dp" />
+    </ScrollView>
+</LinearLayout>
