@@ -61,7 +61,7 @@ class MainActivity : AppCompatActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
         binding.btnStartStop.setOnClickListener  { if (isTracking) stopTracking() else startTracking() }
-        binding.btnReset.setOnClickListener      { if (isTracking) toast("Pehle STOP karo") else resetAll() }
+        binding.btnReset.setOnClickListener      { if (isTracking) toast("Stop tracking first") else resetAll() }
         binding.btnHistory.setOnClickListener    { startActivity(Intent(this, HistoryActivity::class.java)) }
         binding.btnMap.setOnClickListener        { startActivity(Intent(this, MapActivity::class.java)) }
         binding.btnDiagnostic.setOnClickListener { startActivity(Intent(this, DiagnosticActivity::class.java)) }
@@ -248,7 +248,7 @@ class MainActivity : AppCompatActivity() {
                     getSharedPreferences(StepCounterService.PREFS_NAME, MODE_PRIVATE)
                         .edit().putInt("daily_goal", g).apply()
                     toast("Goal: $g steps ✅")
-                } else toast("1000 aur 100000 ke beech daalo")
+                } else toast("Enter between 1000 and 100000")
             }
             .setNegativeButton("Cancel", null).show()
     }
@@ -304,8 +304,8 @@ class MainActivity : AppCompatActivity() {
                     UserPrefs.setWeightKg(this, w)
                 }
                 if (h != null && w != null) toast("Profile saved ✅")
-                else if (h == null) toast("Height 100-220 ke beech daalo")
-                else if (w == null) toast("Weight 30-200 ke beech daalo")
+                else if (h == null) toast("Enter height between 100-220 cm")
+                else if (w == null) toast("Enter weight between 30-200 kg")
             }
             .setNegativeButton("Cancel", null).show()
     }
@@ -327,12 +327,12 @@ class MainActivity : AppCompatActivity() {
         val lm = getSystemService(Context.LOCATION_SERVICE) as android.location.LocationManager
         if (!lm.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER)) {
             AlertDialog.Builder(this)
-                .setTitle("GPS Band Hai")
-                .setMessage("Steps count hote rahenge.\nRoute map ke liye GPS ON karo:\nSettings → Location → GPS ON")
+                .setTitle("GPS is Off")
+                .setMessage("Steps will keep counting.\nTo use route map, turn on GPS:\nSettings → Location → GPS ON")
                 .setPositiveButton("Settings") { _, _ ->
                     startActivity(Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS))
                 }
-                .setNegativeButton("Theek Hai", null).show()
+                .setNegativeButton("OK", null).show()
         }
     }
 
